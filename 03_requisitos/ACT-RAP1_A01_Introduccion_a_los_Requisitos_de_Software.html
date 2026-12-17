@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividades - RAP1_A01_Introduccion_a_los_Requisitos_de_Software | RAP1 A01 Introduccion a los Requisitos de Software</title>
+<style>
+  :root {
+    --sena-green: #39A900;
+    --sena-green-dark: #2b8000;
+    --sena-blue: #1e3a8a;
+    --sena-blue-light: #3b82f6;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --ok-bg: #dcfce7;
+    --ok-bd: #16a34a;
+    --err-bg: #fee2e2;
+    --err-bd: #dc2626;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px;
+  }
+  .app {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(120deg, #0f2f6b 0%, #1e3a8a 65%, #15803d 100%);
+    color: #fff;
+    padding: 22px 26px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+  }
+  .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sena-green); }
+  .header h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.25; }
+  .header .sub { margin: 0; opacity: 0.92; font-size: 14px; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+    background: rgba(15, 23, 42, 0.25);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .meta-grid strong { color: #bbf7d0; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 26px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+  }
+  .learner-inputs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex: 1 1 460px; }
+  .learner-inputs input {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    width: 100%;
+  }
+  #inp-nombre { flex: 2 1 320px; min-width: 280px; }
+  #inp-ficha { flex: 1 1 150px; max-width: 210px; }
+  .progress-wrap { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--sena-blue); }
+  .progress-bar { width: 150px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--sena-green), var(--sena-blue-light)); transition: width 0.3s; }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 26px 0;
+    background: #f8fafc;
+    border-bottom: 2px solid var(--border);
+  }
+  .tab-btn {
+    border: 1px solid transparent;
+    border-bottom: none;
+    background: transparent;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 10px 10px 0 0;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--sena-blue); background: #e2e8f0; }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--sena-blue);
+    border-color: var(--border);
+    margin-bottom: -2px;
+    padding-bottom: 13px;
+    border-top: 3px solid var(--sena-green);
+  }
+  .tab-status {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .tab-status.done { background: var(--ok-bg); color: #166534; }
+
+  .content { padding: 24px 26px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--sena-blue); color: #fff; }
+  .btn-green { background: var(--sena-green); color: #fff; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+  .btn-lock { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+  .btn:hover:not(:disabled) { opacity: 0.92; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* SOPA DE LETRAS */
+  .ws-layout { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 860px) { .ws-layout { grid-template-columns: 1fr; } }
+  .ws-grid {
+    display: grid;
+    gap: 2px;
+    background: #cbd5e1;
+    padding: 4px;
+    border-radius: 10px;
+    user-select: none;
+    touch-action: none;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .ws-cell {
+    width: 31px;
+    height: 31px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  @media (max-width: 520px) { .ws-cell { width: 23px; height: 23px; font-size: 12px; } }
+  .ws-cell.selecting { background: #93c5fd !important; color: #0f172a; }
+  .ws-cell.hint { background: #fde047 !important; animation: pulse 0.8s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+  .word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .word-chip {
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .word-chip.found {
+    background: var(--ok-bg);
+    border-color: var(--ok-bd);
+    color: #166534;
+    text-decoration: line-through;
+  }
+
+  /* CRUCIGRAMA */
+  .cw-layout { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .cw-layout { grid-template-columns: 1fr; } }
+  .cw-grid-wrap { overflow-x: auto; max-width: 100%; }
+  .cw-grid {
+    display: inline-grid;
+    gap: 2px;
+    background: #0f172a;
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .cw-block { width: 32px; height: 32px; background: #0f172a; }
+  .cw-box {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    background: #fff;
+    border-radius: 3px;
+  }
+  .cw-num {
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    font-size: 9px;
+    font-weight: 800;
+    color: #1e3a8a;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .cw-input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #0f172a;
+    padding-top: 6px;
+    outline: none;
+  }
+  .cw-box.active-word { background: #dbeafe; }
+  .cw-box.focused { background: #bfdbfe; outline: 2px solid #2563eb; z-index: 2; }
+  .cw-box.correct { background: var(--ok-bg) !important; border: 1px solid var(--ok-bd); }
+  .cw-box.wrong { background: var(--err-bg) !important; border: 1px solid var(--err-bd); }
+  .cw-clues { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .cw-clues { grid-template-columns: 1fr; } }
+  .clue-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .clue-box h4 { margin: 0 0 8px; color: var(--sena-blue); font-size: 14px; }
+  .clue-item {
+    font-size: 13px;
+    padding: 5px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    line-height: 1.35;
+  }
+  .clue-item:hover, .clue-item.active { background: #dbeafe; }
+
+  /* ACTIVIDADES */
+  .act-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--sena-blue);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+  .act-card h3 { margin: 0 0 6px; color: var(--sena-blue); font-size: 17px; }
+  .act-card p.desc { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px) { .match-grid { grid-template-columns: 1fr; } }
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+  .match-btn {
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    line-height: 1.35;
+  }
+  .match-btn.selected { border-color: var(--sena-blue-light); background: #eff6ff; font-weight: 700; }
+  .match-btn.matched { border-color: var(--ok-bd); background: var(--ok-bg); color: #166534; cursor: default; }
+  .match-btn.wrong-flash { border-color: var(--err-bd); background: var(--err-bg); }
+
+  .seq-list { display: flex; flex-direction: column; gap: 8px; }
+  .seq-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+  .seq-item.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+  .seq-item.bad { background: var(--err-bg); border-color: var(--err-bd); }
+  .seq-arrows { display: flex; gap: 4px; align-items: center; }
+  .seq-tag { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+  .seq-tag.ok { background: #bbf7d0; color: #166534; }
+  .seq-tag.bad { background: #fecaca; color: #991b1b; }
+
+  .case-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .case-item.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+  .case-item.bad { background: var(--err-bg); border-color: var(--err-bd); }
+  .case-item select {
+    padding: 5px 9px;
+    border-radius: 6px;
+    border: 1.5px solid var(--sena-blue-light);
+    font-weight: 700;
+    color: var(--sena-blue);
+    background: #eff6ff;
+    margin: 0 4px;
+  }
+  .case-badge { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 800; }
+  .feedback { margin-top: 10px; font-size: 13.5px; font-weight: 700; }
+  .feedback.ok { color: #15803d; }
+  .feedback.err { color: #b91c1c; }
+
+  /* MODAL CONTRASEÑA */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 390px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+  }
+  .modal-card h3 { margin: 0 0 8px; color: var(--sena-blue); font-size: 18px; }
+  .modal-card p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+  .modal-card input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  /* REPORTE DE IMPRESIÓN */
+  .print-report {
+    display: none;
+    margin: 18px 26px 0;
+    border: 2px solid var(--sena-blue);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: #f8fafc;
+  }
+  .print-report h2 { margin: 0 0 10px; color: var(--sena-blue); font-size: 17px; }
+  .report-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    font-size: 13px;
+  }
+  .rep-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .rep-box.ok { border-left: 4px solid var(--ok-bd); background: #f0fdf4; }
+  .rep-box.bad { border-left: 4px solid var(--err-bd); background: #fef2f2; }
+
+  .footer {
+    padding: 14px 26px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .app { box-shadow: none; border-radius: 0; }
+    .toolbar, .tabs, .btn, .seq-arrows .btn, .modal-backdrop { display: none !important; }
+    .panel { display: block !important; page-break-inside: avoid; margin-bottom: 20px; }
+    .print-report { display: block !important; page-break-inside: avoid; margin-top: 12px; }
+    #rep-meta { font-size: 14px !important; line-height: 1.55; overflow-wrap: anywhere; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="badge"><span class="dot"></span>SENA · CIDM · @helmunthavila · Programación de Software</div>
+    <h1>RAP1 A01 Introduccion a los Requisitos de Software — Actividades Interactivas</h1>
+    <p class="sub">Sopa de Letras, Crucigrama y Retos Pedagógicos de la Guía</p>
+    <div class="meta-grid">
+      <div><strong>Fase:</strong> 03 REQUISITOS</div>
+      <div><strong>Duración:</strong> Actividad interactiva</div>
+      <div><strong>Competencia:</strong> Requisitos de Software (220501092)</div>
+      <div><strong>RAP:</strong> RAP1 A01 Introduccion a los Requisitos de Software</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="learner-inputs">
+      <input id="inp-nombre" type="text" placeholder="Nombre completo del aprendiz">
+      <input id="inp-ficha" type="text" placeholder="Número de ficha">
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <div class="progress-wrap">
+        <span>Progreso: <span id="prog-text">0%</span></span>
+        <div class="progress-bar"><div id="prog-fill" class="progress-fill"></div></div>
+      </div>
+      <button class="btn btn-primary" onclick="printWithEvaluation()">Imprimir / Guardar PDF</button>
+    </div>
+  </div>
+
+  <!-- REPORTE VISUAL DE CALIFICACIÓN PARA IMPRESIÓN -->
+  <div id="print-report" class="print-report">
+    <h2>Reporte de Resultados para Evidencia</h2>
+    <div id="rep-meta" style="font-size:13px;margin-bottom:10px;color:#334155;"></div>
+    <div id="rep-grid" class="report-grid"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('sopa', this)">1. Sopa de Letras <span id="st-sopa" class="tab-status">0/10</span></button>
+    <button class="tab-btn" onclick="openTab('cruci', this)">2. Crucigrama <span id="st-cruci" class="tab-status">Pendiente</span></button>
+    <button class="tab-btn" onclick="openTab('acts', this)">3. Actividades de la Guía <span id="st-acts" class="tab-status">0/3</span></button>
+  </div>
+
+  <div class="content">
+    <!-- TAB 1: SOPA DE LETRAS -->
+    <div id="tab-sopa" class="panel active">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0;color:var(--sena-blue);font-size:19px;">Sopa de Letras Técnica</h2>
+          <p style="margin:3px 0 0;font-size:13px;color:var(--muted);">Arrastra desde la primera hasta la última letra de cada palabra (o haz clic en inicio y fin).</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-ws-hint" class="btn btn-outline" onclick="wsHint()">Pista (3/3)</button>
+          <button class="btn btn-lock" onclick="requestSolution('sopa')">🔒 Ver solución</button>
+          <button class="btn btn-primary" onclick="initWordSearch()">Nueva sopa</button>
+        </div>
+      </div>
+      <div class="ws-layout">
+        <div id="ws-grid" class="ws-grid"></div>
+        <div>
+          <h4 style="margin:0 0 6px;color:var(--sena-blue);">Palabras a encontrar (<span id="ws-count">0</span>/<span id="ws-total">0</span>)</h4>
+          <div id="ws-bank" class="word-bank"></div>
+          <div id="ws-def" style="margin-top:14px;padding:12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--muted);">
+            Encuentra una palabra para ver su definición en la guía.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: CRUCIGRAMA -->
+    <div id="tab-cruci" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0;color:var(--sena-blue);font-size:19px;">Crucigrama de Conceptos</h2>
+          <p style="margin:3px 0 0;font-size:13px;color:var(--muted);">Haz clic en una pista o casilla y escribe las letras sin tildes ni espacios.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-cw-hint" class="btn btn-outline" onclick="cwHint()">Pista (3/3)</button>
+          <button class="btn btn-outline" onclick="cwClear()">Limpiar</button>
+          <button class="btn btn-lock" onclick="requestSolution('cruci')">🔒 Ver solución</button>
+          <button class="btn btn-green" onclick="cwCheck()">Verificar</button>
+        </div>
+      </div>
+      <div class="cw-layout">
+        <div class="cw-grid-wrap"><div id="cw-grid" class="cw-grid"></div></div>
+        <div>
+          <div class="cw-clues">
+            <div class="clue-box"><h4>Horizontales</h4><div id="clues-h"></div></div>
+            <div class="clue-box"><h4>Verticales</h4><div id="clues-v"></div></div>
+          </div>
+          <div id="cw-feedback" class="feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: ACTIVIDADES -->
+    <div id="tab-acts" class="panel">
+      <div class="act-card">
+        <h3>Actividad 1: Relacionar Conceptos</h3>
+        <p class="desc">Selecciona un concepto de la izquierda y luego su definición correspondiente a la derecha.</p>
+        <div class="match-grid">
+          <div id="match-left" class="match-col"></div>
+          <div id="match-right" class="match-col"></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-outline" onclick="initMatch()">Reiniciar</button>
+          <span id="match-fb" class="feedback" style="margin:0;"></span>
+        </div>
+      </div>
+
+      <div class="act-card">
+        <h3 id="seq-title">Actividad 2: Ordenar Secuencia Lógica</h3>
+        <p class="desc">Usa las flechas ↑ y ↓ para ordenar los pasos del procedimiento de principio a fin.</p>
+        <div id="seq-list" class="seq-list"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-green" onclick="checkSequence()">Verificar orden</button>
+          <button class="btn btn-outline" onclick="initSequence()">Mezclar</button>
+          <span id="seq-fb" class="feedback" style="margin:0;"></span>
+        </div>
+      </div>
+
+      <div class="act-card">
+        <h3>Actividad 3: Casos Prácticos y Completar</h3>
+        <p class="desc">Selecciona el término correcto para completar cada situación de aprendizaje.</p>
+        <div id="cases-list"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-green" onclick="checkCases()">Verificar respuestas</button>
+          <span id="cases-fb" class="feedback" style="margin:0;"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>SENA · Educación Media · Alistamiento 2027</span>
+    <span>Material interactivo offline — Sin conexión requerida</span>
+  </div>
+</div>
+
+<!-- MODAL CONTRASEÑA DE INSTRUCTOR -->
+<div id="pwd-modal" class="modal-backdrop">
+  <div class="modal-card">
+    <h3>🔒 Autorización del Instructor</h3>
+    <p>Ingresa la contraseña del instructor para habilitar la solución.</p>
+    <input id="pwd-input" type="password" placeholder="Contraseña" onkeydown="if(event.key==='Enter') confirmSolution()">
+    <div id="pwd-err" style="color:#dc2626;font-size:12.5px;font-weight:700;margin-bottom:10px;display:none;">Contraseña incorrecta.</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closePwdModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="confirmSolution()">Desbloquear</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {"meta": {"guide_id": "RAP1_A01_Introduccion_a_los_Requisitos_de_Software", "title": "RAP1 A01 Introduccion a los Requisitos de Software", "phase": "03 REQUISITOS", "competencia": "Requisitos de Software (220501092)", "rap": "RAP1 A01 Introduccion a los Requisitos de Software", "duracion": "Actividad interactiva", "programa": "Programación de Software"}, "words": [{"word": "PROCESO", "label": "Proceso", "clue": "Secuencia de actividades que transforman insumos en resultados."}, {"word": "REQUERIMIENTO", "label": "Requerimiento", "clue": "Necesidad documentada que el software debe satisfacer."}, {"word": "ENTREVISTA", "label": "Entrevista", "clue": "Técnica de recolección basada en diálogo directo con interesados."}, {"word": "ENCUESTA", "label": "Encuesta", "clue": "Cuestionario estructurado aplicado a múltiples usuarios."}, {"word": "COMPUERTA", "label": "Compuerta", "clue": "Elemento BPMN que controla bifurcaciones y convergencias del flujo."}, {"word": "CLIENTE", "label": "Cliente", "clue": "Persona u organización que solicita o usa el sistema."}, {"word": "SISTEMA", "label": "Sistema", "clue": "Conjunto de elementos interrelacionados que procesan información."}, {"word": "ALCANCE", "label": "Alcance", "clue": "Límites claros de lo que el proyecto incluye y excluye."}, {"word": "MODELADO", "label": "Modelado", "clue": "Representación simplificada de procesos o datos del negocio."}, {"word": "OBSERVACION", "label": "Observación", "clue": "Técnica de análisis directo del trabajo en el entorno real."}], "crossword": {"rows": 14, "cols": 19, "grid": [[null, null, null, null, "M", "O", "D", "E", "L", "A", "D", "O", null, null, null, null, null, null, null], [null, null, null, null, null, "B", null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, "S", null, "C", null, null, null, null, "P", null, null, null, null, null, null], [null, null, null, null, null, "E", null, "O", null, null, null, null, "R", null, null, null, null, null, null], ["R", "E", "Q", "U", "E", "R", "I", "M", "I", "E", "N", "T", "O", null, "S", null, null, null, null], [null, "N", null, null, null, "V", null, "P", null, "N", null, null, "C", "L", "I", "E", "N", "T", "E"], [null, "C", null, null, null, "A", null, "U", null, "T", null, null, "E", null, "S", null, null, null, null], [null, "U", null, null, null, "C", null, "E", null, "R", null, null, "S", null, "T", null, null, null, null], [null, "E", null, null, null, "I", null, "R", null, "E", null, null, "O", null, "E", null, null, null, null], [null, "S", null, null, null, "O", null, "T", null, "V", null, null, null, null, "M", null, null, null, null], [null, "T", null, null, null, "N", null, "A", null, "I", null, null, null, null, "A", null, null, null, null], [null, "A", null, null, null, null, null, null, null, "S", null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, "T", null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, "A", "L", "C", "A", "N", "C", "E", null, null, null, null, null, null]], "placed": [{"word": "REQUERIMIENTO", "label": "Requerimiento", "clue": "Necesidad documentada que el software debe satisfacer.", "row": 4, "col": 0, "dir": "H", "num": 5}, {"word": "OBSERVACION", "label": "Observación", "clue": "Técnica de análisis directo del trabajo en el entorno real.", "row": 0, "col": 5, "dir": "V", "num": 2}, {"word": "ENTREVISTA", "label": "Entrevista", "clue": "Técnica de recolección basada en diálogo directo con interesados.", "row": 4, "col": 9, "dir": "V", "num": 7}, {"word": "COMPUERTA", "label": "Compuerta", "clue": "Elemento BPMN que controla bifurcaciones y convergencias del flujo.", "row": 2, "col": 7, "dir": "V", "num": 3}, {"word": "ENCUESTA", "label": "Encuesta", "clue": "Cuestionario estructurado aplicado a múltiples usuarios.", "row": 4, "col": 1, "dir": "V", "num": 6}, {"word": "MODELADO", "label": "Modelado", "clue": "Representación simplificada de procesos o datos del negocio.", "row": 0, "col": 4, "dir": "H", "num": 1}, {"word": "PROCESO", "label": "Proceso", "clue": "Secuencia de actividades que transforman insumos en resultados.", "row": 2, "col": 12, "dir": "V", "num": 4}, {"word": "CLIENTE", "label": "Cliente", "clue": "Persona u organización que solicita o usa el sistema.", "row": 5, "col": 12, "dir": "H", "num": 9}, {"word": "SISTEMA", "label": "Sistema", "clue": "Conjunto de elementos interrelacionados que procesan información.", "row": 4, "col": 14, "dir": "V", "num": 8}, {"word": "ALCANCE", "label": "Alcance", "clue": "Límites claros de lo que el proyecto incluye y excluye.", "row": 13, "col": 6, "dir": "H", "num": 10}]}, "match": [{"term": "Entrevista", "def": "Diálogo planificado con un interesado para obtener detalles del negocio."}, {"term": "Encuesta", "def": "Instrumento escrito ideal para recopilar datos de muchas personas."}, {"term": "Observación directa", "def": "Acompañar al usuario en su puesto para ver cómo opera realmente."}, {"term": "Compuerta XOR", "def": "En un diagrama de procesos, permite elegir exactamente un camino."}, {"term": "Requerimiento", "def": "Característica o restricción que debe cumplir el software."}, {"term": "Mapa de procesos", "def": "Visión global de los procesos estratégicos, misionales y de apoyo."}], "sequence": {"title": "Levantamiento de Información Organizacional", "steps": ["Identificar la organización, su modelo de negocio y los interesados clave.", "Seleccionar técnicas de recolección (entrevista, encuesta, observación).", "Aplicar los instrumentos y registrar los hallazgos del proceso actual.", "Modelar los procesos organizacionales mediante diagramas de flujo o BPMN.", "Validar con el cliente los requerimientos iniciales identificados."]}, "cases": [{"prompt": "Cuando necesitamos recoger opiniones de 80 usuarios rápidamente, aplicamos una ___.", "options": ["Encuesta", "Compuerta", "Depuración", "Compilación"], "answer": "Encuesta"}, {"prompt": "En modelado de procesos, una ___ exclusiva (XOR) divide el flujo según una condición.", "options": ["Compuerta", "Entrevista", "Tabla", "Clase"], "answer": "Compuerta"}, {"prompt": "Ver al empleado usar el sistema actual sin interrumpirlo corresponde a la técnica de ___.", "options": ["Observación", "Encuesta", "Simulación", "Pruebas"], "answer": "Observación"}, {"prompt": "Definir qué módulos harán parte del software y cuáles no establece el ___ del proyecto.", "options": ["Alcance", "Glosario", "Código", "Servidor"], "answer": "Alcance"}]};
+const INSTRUCTOR_PIN = "SENA2027";
+const PALETTE = ['#bbf7d0','#fde68a','#bfdbfe','#fbcfe8','#ddd6fe','#fed7aa','#99f6e4','#fecaca','#e9d5ff','#bae6fd'];
+
+const state = {
+  sopaDone: false,
+  cruciDone: false,
+  matchDone: false,
+  seqDone: false,
+  casesDone: false,
+  solutionUsed: false,
+  wsHints: 0,
+  cwHints: 0
+};
+const MAX_HINTS = 3;
+
+let pendingSolutionTarget = null;
+function requestSolution(target) {
+  pendingSolutionTarget = target;
+  document.getElementById('pwd-input').value = '';
+  document.getElementById('pwd-err').style.display = 'none';
+  document.getElementById('pwd-modal').classList.add('open');
+  setTimeout(() => document.getElementById('pwd-input').focus(), 50);
+}
+function closePwdModal() {
+  document.getElementById('pwd-modal').classList.remove('open');
+  pendingSolutionTarget = null;
+}
+function confirmSolution() {
+  const val = document.getElementById('pwd-input').value.trim();
+  if (val === INSTRUCTOR_PIN) {
+    state.solutionUsed = true;
+    const target = pendingSolutionTarget;
+    closePwdModal();
+    if (target === 'sopa') wsReveal();
+    else if (target === 'cruci') cwReveal();
+  } else {
+    document.getElementById('pwd-err').style.display = 'block';
+  }
+}
+
+function updateProgress() {
+  const acts = (state.matchDone?1:0) + (state.seqDone?1:0) + (state.casesDone?1:0);
+  document.getElementById('st-acts').textContent = acts + '/3';
+  if (acts === 3) document.getElementById('st-acts').classList.add('done');
+  const total = (state.sopaDone?1:0) + (state.cruciDone?1:0) + acts;
+  const pct = Math.round((total / 5) * 100);
+  document.getElementById('prog-text').textContent = pct + '%';
+  document.getElementById('prog-fill').style.width = pct + '%';
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ================= SOPA DE LETRAS ================= */
+let wsSize = 14;
+let wsGrid = [];
+let wsPlacements = [];
+let wsFound = new Set();
+let wsDragging = false;
+let wsStart = null;
+let wsCurrent = [];
+
+function initWordSearch() {
+  const words = DATA.words.slice(0, 10);
+  const maxLen = Math.max(...words.map(w => w.word.length));
+  wsSize = Math.max(14, maxLen + 2);
+  wsGrid = Array.from({length: wsSize}, () => Array(wsSize).fill(''));
+  wsPlacements = [];
+  wsFound = new Set();
+  wsStart = null;
+  wsCurrent = [];
+
+  const dirs = [[0,1],[1,0],[1,1],[0,-1],[-1,0],[-1,1]];
+  const sorted = [...words].sort((a,b) => b.word.length - a.word.length);
+
+  for (const item of sorted) {
+    const w = item.word;
+    let placed = false;
+    for (let attempt = 0; attempt < 250 && !placed; attempt++) {
+      const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+      const r0 = Math.floor(Math.random() * wsSize);
+      const c0 = Math.floor(Math.random() * wsSize);
+      const rEnd = r0 + dr * (w.length - 1);
+      const cEnd = c0 + dc * (w.length - 1);
+      if (rEnd < 0 || rEnd >= wsSize || cEnd < 0 || cEnd >= wsSize) continue;
+      let ok = true;
+      for (let i = 0; i < w.length; i++) {
+        const ch = wsGrid[r0 + dr*i][c0 + dc*i];
+        if (ch !== '' && ch !== w[i]) { ok = false; break; }
+      }
+      if (ok) {
+        const cells = [];
+        for (let i = 0; i < w.length; i++) {
+          const rr = r0 + dr*i, cc = c0 + dc*i;
+          wsGrid[rr][cc] = w[i];
+          cells.push([rr, cc]);
+        }
+        wsPlacements.push({ ...item, cells });
+        placed = true;
+      }
+    }
+  }
+
+  const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for (let r = 0; r < wsSize; r++) {
+    for (let c = 0; c < wsSize; c++) {
+      if (!wsGrid[r][c]) wsGrid[r][c] = ABC[Math.floor(Math.random() * ABC.length)];
+    }
+  }
+  renderWordSearch();
+}
+
+function renderWordSearch() {
+  const g = document.getElementById('ws-grid');
+  g.style.gridTemplateColumns = `repeat(${wsSize}, 1fr)`;
+  g.innerHTML = '';
+  for (let r = 0; r < wsSize; r++) {
+    for (let c = 0; c < wsSize; c++) {
+      const cell = document.createElement('div');
+      cell.className = 'ws-cell';
+      cell.textContent = wsGrid[r][c];
+      cell.dataset.r = r;
+      cell.dataset.c = c;
+      cell.addEventListener('mousedown', (e) => { e.preventDefault(); wsBegin(r, c); });
+      cell.addEventListener('mouseenter', () => { if (wsDragging) wsMove(r, c); });
+      cell.addEventListener('click', () => {
+        if (wsStart && (wsStart[0] !== r || wsStart[1] !== c) && !wsDragging) {
+          wsMove(r, c);
+          wsEnd();
+        }
+      });
+      g.appendChild(cell);
+    }
+  }
+  window.addEventListener('mouseup', () => { if (wsDragging) wsEnd(); });
+
+  const bank = document.getElementById('ws-bank');
+  bank.innerHTML = '';
+  wsPlacements.forEach((p) => {
+    const chip = document.createElement('span');
+    chip.className = 'word-chip';
+    chip.id = 'chip-' + p.word;
+    chip.textContent = p.label;
+    bank.appendChild(chip);
+  });
+  document.getElementById('ws-total').textContent = wsPlacements.length;
+  document.getElementById('ws-count').textContent = '0';
+  document.getElementById('st-sopa').textContent = '0/' + wsPlacements.length;
+}
+
+function wsBegin(r, c) {
+  wsDragging = true;
+  wsStart = [r, c];
+  wsHighlightLine(r, c, r, c);
+}
+function wsMove(r, c) {
+  if (!wsStart) return;
+  wsHighlightLine(wsStart[0], wsStart[1], r, c);
+}
+function wsHighlightLine(r1, c1, r2, c2) {
+  document.querySelectorAll('.ws-cell.selecting').forEach(el => el.classList.remove('selecting'));
+  const dr = Math.sign(r2 - r1);
+  const dc = Math.sign(c2 - c1);
+  const distR = Math.abs(r2 - r1), distC = Math.abs(c2 - c1);
+  if (distR !== 0 && distC !== 0 && distR !== distC) { wsCurrent = []; return; }
+  const steps = Math.max(distR, distC);
+  wsCurrent = [];
+  for (let i = 0; i <= steps; i++) {
+    const rr = r1 + dr*i, cc = c1 + dc*i;
+    wsCurrent.push([rr, cc]);
+    const el = document.querySelector(`.ws-cell[data-r="${rr}"][data-c="${cc}"]`);
+    if (el) el.classList.add('selecting');
+  }
+}
+function wsEnd() {
+  wsDragging = false;
+  if (wsCurrent.length > 1) {
+    const str = wsCurrent.map(([r,c]) => wsGrid[r][c]).join('');
+    const rev = str.split('').reverse().join('');
+    const match = wsPlacements.find(p => !wsFound.has(p.word) && (p.word === str || p.word === rev));
+    if (match) markWsFound(match);
+  }
+  document.querySelectorAll('.ws-cell.selecting').forEach(el => el.classList.remove('selecting'));
+  wsStart = null;
+}
+function markWsFound(p) {
+  wsFound.add(p.word);
+  const color = PALETTE[(wsFound.size - 1) % PALETTE.length];
+  p.cells.forEach(([r, c]) => {
+    const el = document.querySelector(`.ws-cell[data-r="${r}"][data-c="${c}"]`);
+    if (el) { el.style.background = color; el.classList.remove('hint'); }
+  });
+  const chip = document.getElementById('chip-' + p.word);
+  if (chip) chip.classList.add('found');
+  document.getElementById('ws-count').textContent = wsFound.size;
+  document.getElementById('st-sopa').textContent = wsFound.size + '/' + wsPlacements.length;
+  document.getElementById('ws-def').innerHTML = `<strong>${p.label}:</strong> ${p.clue}`;
+  if (wsFound.size === wsPlacements.length) {
+    state.sopaDone = true;
+    document.getElementById('st-sopa').classList.add('done');
+    updateProgress();
+  }
+}
+function wsHint() {
+  if (state.wsHints >= MAX_HINTS) return;
+  const pending = wsPlacements.find(p => !wsFound.has(p.word));
+  if (!pending) return;
+  const [r, c] = pending.cells[0];
+  const el = document.querySelector(`.ws-cell[data-r="${r}"][data-c="${c}"]`);
+  if (el && !el.classList.contains('hint')) {
+    el.classList.add('hint');
+    state.wsHints++;
+    const left = MAX_HINTS - state.wsHints;
+    const btn = document.getElementById('btn-ws-hint');
+    btn.textContent = left > 0 ? `Pista (${left}/${MAX_HINTS})` : 'Sin pistas (0/3)';
+    if (left === 0) btn.disabled = true;
+  }
+}
+function wsReveal() {
+  wsPlacements.forEach(p => { if (!wsFound.has(p.word)) markWsFound(p); });
+}
+
+/* ================= CRUCIGRAMA ================= */
+let cwActive = null;
+
+function initCrossword() {
+  const cw = DATA.crossword;
+  const g = document.getElementById('cw-grid');
+  g.style.gridTemplateColumns = `repeat(${cw.cols}, 32px)`;
+  g.innerHTML = '';
+
+  const numMap = {};
+  cw.placed.forEach(p => { numMap[p.row + ',' + p.col] = p.num; });
+
+  for (let r = 0; r < cw.rows; r++) {
+    for (let c = 0; c < cw.cols; c++) {
+      if (cw.grid[r][c] === null) {
+        const b = document.createElement('div');
+        b.className = 'cw-block';
+        g.appendChild(b);
+      } else {
+        const box = document.createElement('div');
+        box.className = 'cw-box';
+        box.dataset.r = r;
+        box.dataset.c = c;
+        if (numMap[r + ',' + c]) {
+          const n = document.createElement('span');
+          n.className = 'cw-num';
+          n.textContent = numMap[r + ',' + c];
+          box.appendChild(n);
+        }
+        const inp = document.createElement('input');
+        inp.className = 'cw-input';
+        inp.maxLength = 1;
+        inp.dataset.r = r;
+        inp.dataset.c = c;
+        inp.addEventListener('focus', () => cwFocusCell(r, c));
+        inp.addEventListener('input', (e) => cwOnInput(e, r, c));
+        inp.addEventListener('keydown', (e) => cwOnKey(e, r, c));
+        box.appendChild(inp);
+        g.appendChild(box);
+      }
+    }
+  }
+
+  const ch = document.getElementById('clues-h');
+  const cv = document.getElementById('clues-v');
+  ch.innerHTML = ''; cv.innerHTML = '';
+  cw.placed.sort((a,b) => a.num - b.num).forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'clue-item';
+    div.id = 'clue-' + p.dir + '-' + p.num;
+    div.innerHTML = `<strong>${p.num}.</strong> ${p.clue} <span style="color:#64748b;font-size:11px;">(${p.word.length})</span>`;
+    div.onclick = () => selectCwWord(p);
+    (p.dir === 'H' ? ch : cv).appendChild(div);
+  });
+}
+
+function selectCwWord(p) {
+  cwActive = p;
+  document.querySelectorAll('.cw-box').forEach(b => b.classList.remove('active-word','focused'));
+  document.querySelectorAll('.clue-item').forEach(c => c.classList.remove('active'));
+  const cl = document.getElementById('clue-' + p.dir + '-' + p.num);
+  if (cl) cl.classList.add('active');
+  const dr = p.dir === 'V' ? 1 : 0, dc = p.dir === 'H' ? 1 : 0;
+  for (let i = 0; i < p.word.length; i++) {
+    const box = document.querySelector(`.cw-box[data-r="${p.row+dr*i}"][data-c="${p.col+dc*i}"]`);
+    if (box) box.classList.add('active-word');
+  }
+  const firstInp = document.querySelector(`.cw-input[data-r="${p.row}"][data-c="${p.col}"]`);
+  if (firstInp) firstInp.focus();
+}
+
+function cwFocusCell(r, c) {
+  document.querySelectorAll('.cw-box').forEach(b => b.classList.remove('focused'));
+  const box = document.querySelector(`.cw-box[data-r="${r}"][data-c="${c}"]`);
+  if (box) box.classList.add('focused');
+  if (!cwActive || !isCellInWord(r, c, cwActive)) {
+    const match = DATA.crossword.placed.find(p => isCellInWord(r, c, p));
+    if (match) {
+      cwActive = match;
+      document.querySelectorAll('.cw-box').forEach(b => b.classList.remove('active-word'));
+      document.querySelectorAll('.clue-item').forEach(c => c.classList.remove('active'));
+      const cl = document.getElementById('clue-' + match.dir + '-' + match.num);
+      if (cl) cl.classList.add('active');
+      const dr = match.dir === 'V' ? 1 : 0, dc = match.dir === 'H' ? 1 : 0;
+      for (let i = 0; i < match.word.length; i++) {
+        const bx = document.querySelector(`.cw-box[data-r="${match.row+dr*i}"][data-c="${match.col+dc*i}"]`);
+        if (bx) bx.classList.add('active-word');
+      }
+    }
+  }
+}
+
+function isCellInWord(r, c, p) {
+  const dr = p.dir === 'V' ? 1 : 0, dc = p.dir === 'H' ? 1 : 0;
+  for (let i = 0; i < p.word.length; i++) {
+    if (p.row + dr*i === r && p.col + dc*i === c) return true;
+  }
+  return false;
+}
+
+function cwOnInput(e, r, c) {
+  e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '');
+  if (e.target.value && cwActive) {
+    const dr = cwActive.dir === 'V' ? 1 : 0, dc = cwActive.dir === 'H' ? 1 : 0;
+    const nxt = document.querySelector(`.cw-input[data-r="${r+dr}"][data-c="${c+dc}"]`);
+    if (nxt) nxt.focus();
+  }
+}
+
+function cwOnKey(e, r, c) {
+  if (e.key === 'Backspace' && !e.target.value && cwActive) {
+    const dr = cwActive.dir === 'V' ? 1 : 0, dc = cwActive.dir === 'H' ? 1 : 0;
+    const prev = document.querySelector(`.cw-input[data-r="${r-dr}"][data-c="${c-dc}"]`);
+    if (prev) prev.focus();
+  }
+}
+
+function cwCheck() {
+  let total = 0, ok = 0;
+  const cw = DATA.crossword;
+  for (let r = 0; r < cw.rows; r++) {
+    for (let c = 0; c < cw.cols; c++) {
+      if (cw.grid[r][c] !== null) {
+        total++;
+        const inp = document.querySelector(`.cw-input[data-r="${r}"][data-c="${c}"]`);
+        const box = inp.parentElement;
+        box.classList.remove('correct','wrong');
+        if (inp.value.toUpperCase() === cw.grid[r][c]) {
+          box.classList.add('correct'); ok++;
+        } else {
+          box.classList.add('wrong');
+        }
+      }
+    }
+  }
+  const fb = document.getElementById('cw-feedback');
+  if (ok === total) {
+    fb.className = 'feedback ok';
+    fb.textContent = '¡Excelente! Completaste todo el crucigrama correctamente.';
+    state.cruciDone = true;
+    document.getElementById('st-cruci').textContent = '100%';
+    document.getElementById('st-cruci').classList.add('done');
+    updateProgress();
+  } else {
+    fb.className = 'feedback err';
+    fb.textContent = `Tienes ${ok} de ${total} letras correctas. Revisa las casillas en rojo.`;
+  }
+  return { ok, total };
+}
+
+function cwHint() {
+  if (state.cwHints >= MAX_HINTS) return;
+  const cw = DATA.crossword;
+  for (let r = 0; r < cw.rows; r++) {
+    for (let c = 0; c < cw.cols; c++) {
+      if (cw.grid[r][c] !== null) {
+        const inp = document.querySelector(`.cw-input[data-r="${r}"][data-c="${c}"]`);
+        if (inp.value.toUpperCase() !== cw.grid[r][c]) {
+          inp.value = cw.grid[r][c];
+          inp.parentElement.classList.add('correct');
+          state.cwHints++;
+          const left = MAX_HINTS - state.cwHints;
+          const btn = document.getElementById('btn-cw-hint');
+          btn.textContent = left > 0 ? `Pista (${left}/${MAX_HINTS})` : 'Sin pistas (0/3)';
+          if (left === 0) btn.disabled = true;
+          return;
+        }
+      }
+    }
+  }
+}
+
+function cwClear() {
+  document.querySelectorAll('.cw-input').forEach(i => { i.value = ''; i.parentElement.classList.remove('correct','wrong'); });
+  document.getElementById('cw-feedback').textContent = '';
+}
+
+function cwReveal() {
+  const cw = DATA.crossword;
+  for (let r = 0; r < cw.rows; r++) {
+    for (let c = 0; c < cw.cols; c++) {
+      if (cw.grid[r][c] !== null) {
+        const inp = document.querySelector(`.cw-input[data-r="${r}"][data-c="${c}"]`);
+        inp.value = cw.grid[r][c];
+        inp.parentElement.classList.remove('wrong');
+        inp.parentElement.classList.add('correct');
+      }
+    }
+  }
+  cwCheck();
+}
+
+/* ================= ACTIVIDADES ================= */
+let matchSelLeft = null;
+let matchedCount = 0;
+
+function initMatch() {
+  matchedCount = 0;
+  matchSelLeft = null;
+  document.getElementById('match-fb').textContent = '';
+  const left = document.getElementById('match-left');
+  const right = document.getElementById('match-right');
+  left.innerHTML = ''; right.innerHTML = '';
+
+  const pairs = DATA.match.map((m, i) => ({ ...m, id: i }));
+  const shuffledRight = [...pairs].sort(() => Math.random() - 0.5);
+
+  pairs.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'match-btn';
+    b.textContent = p.term;
+    b.dataset.id = p.id;
+    b.onclick = () => {
+      if (b.classList.contains('matched')) return;
+      left.querySelectorAll('.match-btn').forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected');
+      matchSelLeft = b;
+    };
+    left.appendChild(b);
+  });
+
+  shuffledRight.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'match-btn';
+    b.textContent = p.def;
+    b.dataset.id = p.id;
+    b.onclick = () => {
+      if (b.classList.contains('matched') || !matchSelLeft) return;
+      if (matchSelLeft.dataset.id === b.dataset.id) {
+        matchSelLeft.classList.remove('selected');
+        matchSelLeft.classList.add('matched');
+        b.classList.add('matched');
+        matchSelLeft = null;
+        matchedCount++;
+        if (matchedCount === pairs.length) {
+          document.getElementById('match-fb').className = 'feedback ok';
+          document.getElementById('match-fb').textContent = '¡Todos los conceptos emparejados!';
+          state.matchDone = true;
+          updateProgress();
+        }
+      } else {
+        b.classList.add('wrong-flash');
+        setTimeout(() => b.classList.remove('wrong-flash'), 450);
+      }
+    };
+    right.appendChild(b);
+  });
+}
+
+let seqOrder = [];
+function initSequence() {
+  document.getElementById('seq-title').textContent = 'Actividad 2: ' + DATA.sequence.title;
+  document.getElementById('seq-fb').textContent = '';
+  seqOrder = DATA.sequence.steps.map((text, idx) => ({ text, idx }));
+  seqOrder.sort(() => Math.random() - 0.5);
+  renderSequence();
+}
+function renderSequence() {
+  const list = document.getElementById('seq-list');
+  list.innerHTML = '';
+  seqOrder.forEach((item, pos) => {
+    const row = document.createElement('div');
+    row.className = 'seq-item';
+    row.innerHTML = `<span><strong>Paso ${pos+1}:</strong> ${item.text}</span>`;
+    const btns = document.createElement('div');
+    btns.className = 'seq-arrows';
+    const tag = document.createElement('span');
+    tag.className = 'seq-tag';
+    tag.style.display = 'none';
+    const up = document.createElement('button');
+    up.className = 'btn btn-outline'; up.textContent = '↑'; up.disabled = pos === 0;
+    up.onclick = () => { [seqOrder[pos-1], seqOrder[pos]] = [seqOrder[pos], seqOrder[pos-1]]; renderSequence(); };
+    const dn = document.createElement('button');
+    dn.className = 'btn btn-outline'; dn.textContent = '↓'; dn.disabled = pos === seqOrder.length - 1;
+    dn.onclick = () => { [seqOrder[pos+1], seqOrder[pos]] = [seqOrder[pos], seqOrder[pos+1]]; renderSequence(); };
+    btns.append(tag, up, dn);
+    row.appendChild(btns);
+    list.appendChild(row);
+  });
+}
+function checkSequence() {
+  const rows = document.querySelectorAll('#seq-list .seq-item');
+  let ok = 0;
+  seqOrder.forEach((item, pos) => {
+    const tag = rows[pos].querySelector('.seq-tag');
+    rows[pos].classList.remove('ok','bad');
+    tag.classList.remove('ok','bad');
+    tag.style.display = 'inline-block';
+    if (item.idx === pos) {
+      rows[pos].classList.add('ok');
+      tag.classList.add('ok');
+      tag.textContent = '✓ Bien';
+      ok++;
+    } else {
+      rows[pos].classList.add('bad');
+      tag.classList.add('bad');
+      tag.textContent = '✗ Mal';
+    }
+  });
+  const fb = document.getElementById('seq-fb');
+  if (ok === seqOrder.length) {
+    fb.className = 'feedback ok';
+    fb.textContent = '¡Secuencia correcta!';
+    state.seqDone = true;
+    updateProgress();
+  } else {
+    fb.className = 'feedback err';
+    fb.textContent = `${ok} de ${seqOrder.length} pasos en la posición correcta.`;
+  }
+  return { ok, total: seqOrder.length };
+}
+
+function initCases() {
+  const wrap = document.getElementById('cases-list');
+  wrap.innerHTML = '';
+  DATA.cases.forEach((c, idx) => {
+    const div = document.createElement('div');
+    div.className = 'case-item';
+    const opts = c.options.map(o => `<option value="${o}">${o}</option>`).join('');
+    const htmlPrompt = c.prompt.replace('___', `<select id="case-sel-${idx}"><option value="">-- elegir --</option>${opts}</select>`);
+    div.innerHTML = `<strong>${idx+1}.</strong> ${htmlPrompt} <span id="case-badge-${idx}" class="case-badge"></span>`;
+    wrap.appendChild(div);
+  });
+}
+function checkCases() {
+  let ok = 0;
+  DATA.cases.forEach((c, idx) => {
+    const sel = document.getElementById('case-sel-' + idx);
+    const box = sel.closest('.case-item');
+    const badge = document.getElementById('case-badge-' + idx);
+    box.classList.remove('ok','bad');
+    if (sel.value === c.answer) {
+      box.classList.add('ok');
+      badge.style.color = '#166534';
+      badge.textContent = '✓ Correcto';
+      ok++;
+    } else {
+      box.classList.add('bad');
+      badge.style.color = '#991b1b';
+      badge.textContent = sel.value ? '✗ Incorrecto' : '✗ Sin responder';
+    }
+  });
+  const fb = document.getElementById('cases-fb');
+  if (ok === DATA.cases.length) {
+    fb.className = 'feedback ok';
+    fb.textContent = '¡Excelente! Todas las respuestas son correctas.';
+    state.casesDone = true;
+    updateProgress();
+  } else {
+    fb.className = 'feedback err';
+    fb.textContent = `${ok} de ${DATA.cases.length} correctas. Revisa los casos resaltados en rojo.`;
+  }
+  return { ok, total: DATA.cases.length };
+}
+
+/* ================= IMPRESIÓN CON EVALUACIÓN ================= */
+function printWithEvaluation() {
+  const cwRes = cwCheck();
+  const seqRes = checkSequence();
+  const caseRes = checkCases();
+
+  const nombre = document.getElementById('inp-nombre').value.trim() || 'Sin registrar';
+  const ficha = document.getElementById('inp-ficha').value.trim() || 'Sin registrar';
+  const fecha = new Date().toLocaleString('es-CO');
+  const solNote = state.solutionUsed ? ' | <strong style="color:#b45309;">Nota: Solución desbloqueada por instructor</strong>' : '';
+  document.getElementById('rep-meta').innerHTML =
+    `<div style="margin-bottom:4px;"><strong>Aprendiz:</strong> <span style="font-size:15px;">${nombre}</span></div>` +
+    `<div><strong>Ficha:</strong> ${ficha} &nbsp;|&nbsp; <strong>Fecha:</strong> ${fecha}${solNote}</div>`;
+
+  const wsTotal = wsPlacements.length;
+  const wsOk = wsFound.size;
+  const matchTotal = DATA.match.length;
+
+  const items = [
+    {
+      title: '1. Sopa de Letras',
+      ok: wsOk === wsTotal,
+      detail: `${wsOk} / ${wsTotal} palabras (${wsOk === wsTotal ? 'BIEN' : 'INCOMPLETO'}) · Pistas: ${state.wsHints}/${MAX_HINTS}`
+    },
+    {
+      title: '2. Crucigrama',
+      ok: cwRes.ok === cwRes.total,
+      detail: `${cwRes.ok} / ${cwRes.total} letras (${cwRes.ok === cwRes.total ? 'BIEN' : 'CON ERRORES / INCOMPLETO'}) · Pistas: ${state.cwHints}/${MAX_HINTS}`
+    },
+    {
+      title: '3.1 Relacionar Conceptos',
+      ok: matchedCount === matchTotal,
+      detail: `${matchedCount} / ${matchTotal} pares (${matchedCount === matchTotal ? 'BIEN' : 'INCOMPLETO'})`
+    },
+    {
+      title: '3.2 Ordenar Secuencia',
+      ok: seqRes.ok === seqRes.total,
+      detail: `${seqRes.ok} / ${seqRes.total} pasos correctos (${seqRes.ok === seqRes.total ? 'BIEN' : 'CON ERRORES'})`
+    },
+    {
+      title: '3.3 Casos Prácticos',
+      ok: caseRes.ok === caseRes.total,
+      detail: `${caseRes.ok} / ${caseRes.total} respuestas correctas (${caseRes.ok === caseRes.total ? 'BIEN' : 'CON ERRORES'})`
+    }
+  ];
+
+  const grid = document.getElementById('rep-grid');
+  grid.innerHTML = items.map(it => `
+    <div class="rep-box ${it.ok ? 'ok' : 'bad'}">
+      <div style="font-weight:800;margin-bottom:4px;">${it.ok ? '✓' : '✗'} ${it.title}</div>
+      <div>${it.detail}</div>
+    </div>
+  `).join('');
+
+  window.print();
+}
+
+initWordSearch();
+initCrossword();
+initMatch();
+initSequence();
+initCases();
+updateProgress();
+</script>
+</body>
+</html>
